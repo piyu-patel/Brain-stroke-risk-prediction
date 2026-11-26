@@ -2,7 +2,7 @@ import streamlit as st
 import numpy as np
 import pickle
 import time
-
+import joblib
 # ─────────────────────────────────────────────
 #  PAGE CONFIG
 # ─────────────────────────────────────────────
@@ -267,7 +267,7 @@ for k, v in {"page":"login","user_name":"","result":None}.items():
 @st.cache_resource
 def load_model():
     with open('stroke_model.pkl','rb') as f:
-        return pickle.load(f)
+        return joblib.load(f)
 model = load_model()
 
 # ─────────────────────────────────────────────
